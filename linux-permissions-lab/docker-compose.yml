@@ -1,0 +1,18 @@
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: linux-lab-permisos:latest
+    container_name: linux-lab-permisos
+    hostname: lab-server
+    stdin_open: true   # docker run -i
+    tty: true          # docker run -t
+    # Required for useradd/passwd to work correctly
+    # and for ACLs to function on the overlay filesystem
+    cap_add:
+      - SYS_ADMIN
+    volumes:
+      # Mount /lab as read-only to protect the lab and validate.sh
+      - ./lab.md:/lab/lab.md:ro
+      - ./validate.sh:/lab/validate.sh:ro
